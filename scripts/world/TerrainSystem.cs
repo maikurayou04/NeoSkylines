@@ -42,6 +42,9 @@ public partial class TerrainSystem : Node3D
         GeneratePreset(MapPreset.RiverValley);
         CreateWaterSurface();
         BuildChunks();
+
+        var tf = GetParent()?.GetNodeOrNull<TerraformTool>("TerraformTool");
+        tf?.Initialize(this);
     }
 
     public override void _Process(double delta)

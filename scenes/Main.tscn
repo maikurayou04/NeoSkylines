@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/core/PerfMonitor.cs" id="1_perf"]
 [ext_resource type="PackedScene" path="res://scenes/ui/ErrorOverlay.tscn" id="2_err"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/world/TerraformTool.cs" id="4_tf"]
 [ext_resource type="Script" path="res://scripts/ui/TouchCameraController.cs" id="5_cam"]
 [ext_resource type="PackedScene" path="res://scenes/ui/MainHUD.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/RoadPanel.tscn" id="7_road"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
 sky_top_color = Color(0.22, 0.44, 0.72, 1)
@@ -46,6 +47,11 @@ Terrain = NodePath("../TerrainSystem")
 CameraController = NodePath("../TouchCameraController")
 Terraform = NodePath("../TerraformTool")
 Terrain = NodePath("../TerrainSystem")
+
+[node name="RoadPanel" parent="." node_paths=PackedStringArray("Camera", "Terrain", "CameraController") instance=ExtResource("7_road")]
+Camera = NodePath("../TouchCameraController/Camera3D")
+Terrain = NodePath("../TerrainSystem")
+CameraController = NodePath("../TouchCameraController")
 
 [node name="PerfMonitor" type="CanvasLayer" parent="."]
 script = ExtResource("1_perf")
