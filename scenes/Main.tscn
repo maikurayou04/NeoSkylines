@@ -1,11 +1,15 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/core/PerfMonitor.cs" id="1_perf"]
 [ext_resource type="PackedScene" path="res://scenes/ui/ErrorOverlay.tscn" id="2_err"]
+[ext_resource type="Script" path="res://scripts/world/TerrainSystem.cs" id="3_terrain"]
+[ext_resource type="Script" path="res://scripts/world/TerraformTool.cs" id="4_tf"]
+[ext_resource type="Script" path="res://scripts/ui/TouchCameraController.cs" id="5_cam"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MainHUD.tscn" id="6_hud"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
-sky_top_color = Color(0.24, 0.45, 0.72, 1)
-sky_horizon_color = Color(0.68, 0.78, 0.88, 1)
+sky_top_color = Color(0.22, 0.44, 0.72, 1)
+sky_horizon_color = Color(0.72, 0.82, 0.90, 1)
 
 [sub_resource type="Sky" id="Sky_1"]
 sky_material = SubResource("ProceduralSkyMaterial_1")
@@ -21,11 +25,27 @@ ambient_light_source = 3
 environment = SubResource("Environment_1")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 50, 0)
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 65, 0)
 shadow_enabled = true
 
-[node name="StartupCamera" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.707, 0.707, 0, -0.707, 0.707, 0, 25, 25)
+[node name="TerrainSystem" type="Node3D" parent="."]
+script = ExtResource("3_terrain")
+
+[node name="TerraformTool" type="Node3D" parent="."]
+script = ExtResource("4_tf")
+
+[node name="TouchCameraController" type="Node3D" parent="." node_paths=PackedStringArray("Camera", "Terraform", "Terrain")]
+script = ExtResource("5_cam")
+Camera = NodePath("Camera3D")
+Terraform = NodePath("../TerraformTool")
+Terrain = NodePath("../TerrainSystem")
+
+[node name="Camera3D" type="Camera3D" parent="TouchCameraController"]
+
+[node name="MainHUD" parent="." node_paths=PackedStringArray("CameraController", "Terraform", "Terrain") instance=ExtResource("6_hud")]
+CameraController = NodePath("../TouchCameraController")
+Terraform = NodePath("../TerraformTool")
+Terrain = NodePath("../TerrainSystem")
 
 [node name="PerfMonitor" type="CanvasLayer" parent="."]
 script = ExtResource("1_perf")
