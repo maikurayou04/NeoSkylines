@@ -38,12 +38,11 @@ public sealed class RoadSegment
     public bool HasBusLane { get; set; } = false;
     public bool HasSoundWall { get; set; } = false;
     public bool HasStreetTrees { get; set; } = false;
-    public float SpeedLimit { get; set; } = 14.0f; // m/s
+    public float SpeedLimit { get; set; } = 14.0f;
 
-    // 将来フェーズ（Phase 4/5/7）連携用フィールド
-    public float WearLevel { get; set; } = 0.0f;      // Phase 4: 路面劣化度 (0..1)
-    public float SnowLevel { get; set; } = 0.0f;      // Phase 5: 積雪度 (0..1)
-    public int BlockedLanesMask { get; set; } = 0;    // Phase 7: 事故・工事による車線封鎖ビット
+    public float WearLevel { get; set; } = 0.0f;
+    public float SnowLevel { get; set; } = 0.0f;
+    public int BlockedLanesMask { get; set; } = 0;
 
     public Vector3 Evaluate(float t)
     {
